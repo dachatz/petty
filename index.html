@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<title>Petty Reminder</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#0f2027;
+    color:white;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+#countdown{
+    font-size:40px;
+    margin-bottom:30px;
+    font-weight:bold;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    background:#25D366;
+    color:white;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h2>Muda uliobaki hadi saa 1:00 usiku</h2>
+<div id="countdown">Loading...</div>
+
+<button onclick="tumaUjumbe()">Tuma Ujumbe</button>
+
+<script>
+// WHATSAPP MESSAGE
+function tumaUjumbe(){
+    let number = "2557XXXXXXXX"; // weka namba yako
+    let message = "PETTY UKIMALIZA DISCUSSION NICHEKI";
+    let url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+    window.open(url,"_blank");
+}
+
+// PATA 01:00 AM IJAYO
+function getNextOneAM(){
+    let now = new Date();
+    let target = new Date();
+
+    target.setHours(1,0,0,0);
+
+    // kama imepita → weka kesho
+    if(now >= target){
+        target.setDate(target.getDate()+1);
+    }
+
+    return target;
+}
+
+let targetTime = getNextOneAM();
+
+function updateCountdown(){
+    let now = new Date();
+    let diff = targetTime - now;
+
+    if(diff <= 0){
+        document.getElementById("countdown").innerHTML = "NI MUDA WA KUKUCHECK!";
+        return;
+    }
+
+    let hrs = Math.floor(diff/(1000*60*60));
+    let mins = Math.floor((diff%(1000*60*60))/(1000*60));
+    let secs = Math.floor((diff%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+        hrs+"h "+mins+"m "+secs+"s";
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
